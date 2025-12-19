@@ -23,10 +23,21 @@
   "escalaPlantao": "/escala-plantao",
   "planoAcao": "/plano-acao",
   "matrizPrioridade": "/matriz-prioridade",
-  "modelosEscalas": "/modelos-escalas",
-  "territorioAtuacao": "/territorio-atuacao",
+  "modelosEscalas": "/modelos-escala",
+  "territorioAtuacao": "/abrangencia-atendimento",
   "parametroInterno": "/parametro-interno",
   "gerirPublicacao": "/gerir-publicacao",
-  "remfi": "/remfi"
+  "remfi": "/remfi",
+  "atividadesFiscais": "/atividades-fiscais",
+  "despachoPadrao": "/despacho-padrao",
+  "gerirFiscalGestao": "/gerir-fiscal-gestao",
+  "listarEscalaFiscal": "/listar-escala-fiscal",
+  "palavrasEquivalentes": "/palavras-equivalentes",
+  "parametrosGerirDemanda": "/parametros-gerir-demanda",
+  "parametrizarAtividadeEscala": "/parametrizar-atividade-escala",
+  "parametrizarComponenteMnps": "/parametrizar-componente-mnps",
+  "perguntasRespostas": "/perguntas-respostas",
+  "usuariosImpedimentos": "/usuarios-impedimentos",
+  "bibliotecaAssuntoTema": "/biblioteca-assunto-tema",
+  "roteiroPreenchimento": "/roteiro-preenchimento"
 }
-

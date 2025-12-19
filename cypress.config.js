@@ -2,7 +2,7 @@ const { defineConfig } = require('cypress');
 
 module.exports = defineConfig({
   e2e: {
-    baseUrl: 'http://localhost:5173',
+    baseUrl: process.env.CYPRESS_BASE_URL || 'http://localhost:5173',
     viewportWidth: 1366,
     viewportHeight: 768,
     defaultCommandTimeout: 10000,
@@ -20,13 +20,18 @@ module.exports = defineConfig({
       openMode: 0,
     },
     env: {
-      baseUrl: 'http://localhost:5173',
       qaUrl: 'https://sif-frontend-ru-sif.qa.ocp.pbh.gov.br',
     },
     setupNodeEvents(on, config) {
       require('@cypress/grep/src/plugin')(config);
+      
+      const envFile = require('./cypress.env.json');
+      if (envFile.baseUrl) {
+        config.baseUrl = envFile.baseUrl;
+      }
+      config.env = { ...config.env, ...envFile };
+      
       return config;
     },
   },
 });
-
