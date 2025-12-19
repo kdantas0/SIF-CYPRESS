@@ -1,0 +1,28 @@
+{
+  "name": "sif-cypress",
+  "version": "1.0.0",
+  "description": "Testes E2E para o sistema SIF",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:headed": "cypress run --headed",
+    "cy:run:chrome": "cypress run --browser chrome",
+    "cy:run:firefox": "cypress run --browser firefox",
+    "test:smoke": "cypress run --spec 'cypress/e2e/smoke/**/*'",
+    "test:regression": "cypress run --spec 'cypress/e2e/regression/**/*'",
+    "test:module": "cypress run --spec"
+  },
+  "devDependencies": {
+    "cypress": "^13.6.0",
+    "@cypress/grep": "^4.0.1"
+  },
+  "keywords": [
+    "cypress",
+    "e2e",
+    "testing",
+    "sif"
+  ],
+  "author": "SIF Team",
+  "license": "ISC"
+}
+

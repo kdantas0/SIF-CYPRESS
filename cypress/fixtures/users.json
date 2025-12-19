@@ -1,0 +1,18 @@
+{
+  "admin": {
+    "username": "pbps410802",
+    "password": "CHANGE_ME",
+    "description": "Usuário administrador com todas as permissões"
+  },
+  "fiscal": {
+    "username": "fiscal_teste",
+    "password": "CHANGE_ME",
+    "description": "Usuário fiscal para testes de vistoria"
+  },
+  "gestor": {
+    "username": "gestor_teste",
+    "password": "CHANGE_ME",
+    "description": "Usuário gestor para testes gerenciais"
+  }
+}
+
