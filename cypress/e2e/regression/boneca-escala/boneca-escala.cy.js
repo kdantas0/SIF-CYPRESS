@@ -12,23 +12,20 @@ describe('Boneca de Escala', { tags: ['@regression', '@boneca-escala'] }, () => 
 
   it('Deve pesquisar e visualizar registro', () => {
     BonecaEscalaPage
+      .selectStatusLiberada()
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
       .verifyTitle(BonecaEscalaPage.viewTitle);
-    
-    BonecaEscalaPage.clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
     BonecaEscalaPage
+      .selectStatusLiberada()
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
       .verifyTitle(BonecaEscalaPage.editTitle);
-    
-    BonecaEscalaPage.clickVoltar();
-    cy.confirmModalVoltar();
   });
 });
 

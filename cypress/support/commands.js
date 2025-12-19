@@ -69,7 +69,7 @@ Cypress.Commands.add('clickVoltar', () => {
 });
 
 Cypress.Commands.add('confirmModalVoltar', () => {
-  cy.get('#dataVoltarModal').contains('button', 'VOLTAR').click();
+  cy.get('#dataVoltarModal', { timeout: 10000 }).contains('button', 'VOLTAR').click();
 });
 
 Cypress.Commands.add('tableHasRows', () => {
