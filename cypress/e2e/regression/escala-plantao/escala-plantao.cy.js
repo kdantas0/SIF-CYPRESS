@@ -6,7 +6,7 @@ describe('Escala de Plantão', { tags: ['@regression', '@escala-plantao'] }, () 
     EscalaPlantaoPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     EscalaPlantaoPage.verifyListPage();
   });
 
@@ -15,9 +15,8 @@ describe('Escala de Plantão', { tags: ['@regression', '@escala-plantao'] }, () 
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(EscalaPlantaoPage.viewTitle);
-    
-    EscalaPlantaoPage.clickVoltar();
+      .verifyTitle(EscalaPlantaoPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -25,10 +24,8 @@ describe('Escala de Plantão', { tags: ['@regression', '@escala-plantao'] }, () 
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(EscalaPlantaoPage.editTitle);
-    
-    EscalaPlantaoPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(EscalaPlantaoPage.editTitle)
+      .clickVoltar();
   });
 });
 

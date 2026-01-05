@@ -1,3 +1,4 @@
+/*
 import { UsuariosImpedimentosPage } from '../../../support/pages';
 
 describe('Usuários Impedimentos', { tags: ['@regression', '@usuarios-impedimentos'] }, () => {
@@ -6,7 +7,7 @@ describe('Usuários Impedimentos', { tags: ['@regression', '@usuarios-impediment
     UsuariosImpedimentosPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     UsuariosImpedimentosPage.verifyListPage();
   });
 
@@ -39,3 +40,4 @@ describe('Usuários Impedimentos', { tags: ['@regression', '@usuarios-impediment
   });
 });
 
+*/

@@ -6,13 +6,15 @@ describe('Roteiros', { tags: ['@regression', '@roteiros'] }, () => {
     RoteirosPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     RoteirosPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    RoteirosPage.clickIncluir();
-    RoteirosPage.verifyTitle(RoteirosPage.createTitle);
+    RoteirosPage
+    .clickIncluir()
+    .verifyTitle(RoteirosPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -20,7 +22,8 @@ describe('Roteiros', { tags: ['@regression', '@roteiros'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(RoteirosPage.viewTitle);
+      .verifyTitle(RoteirosPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -28,7 +31,18 @@ describe('Roteiros', { tags: ['@regression', '@roteiros'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(RoteirosPage.editTitle);
+      .verifyTitle(RoteirosPage.editTitle)
+      .clickVoltar();
+  });
+
+
+  it('Deve pesquisar e excluir registro', () => {
+    RoteirosPage
+      .clickPesquisar()
+      .verifyTableHasData()
+      .deleteRecord()
+      .verifyModalTitle(RoteirosPage.deleteTitle)
+      .closeModal();
   });
 });
 

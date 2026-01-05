@@ -6,15 +6,15 @@ describe('Palavras Equivalentes', { tags: ['@regression', '@palavras-equivalente
     PalavrasEquivalentesPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     PalavrasEquivalentesPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    PalavrasEquivalentesPage.clickIncluir();
-    PalavrasEquivalentesPage.verifyTitle(PalavrasEquivalentesPage.createTitle);
-    PalavrasEquivalentesPage.clickVoltar();
-    cy.confirmModalVoltar();
+    PalavrasEquivalentesPage
+    .clickIncluir()
+    .verifyTitle(PalavrasEquivalentesPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -22,10 +22,19 @@ describe('Palavras Equivalentes', { tags: ['@regression', '@palavras-equivalente
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(PalavrasEquivalentesPage.editTitle);
+      .verifyTitle(PalavrasEquivalentesPage.editTitle)
+      .clickVoltar();
     
-    PalavrasEquivalentesPage.clickVoltar();
-    cy.confirmModalVoltar();
+  });
+
+
+  it('Deve pesquisar e excluir registro', () => {
+    PalavrasEquivalentesPage
+      .clickPesquisar()
+      .verifyTableHasData()
+      .deleteRecord()
+      .verifyModalTitle(PalavrasEquivalentesPage.deleteTitle)
+      .closeModal();
   });
 });
 

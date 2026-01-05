@@ -6,15 +6,15 @@ describe('Plano de Ação', { tags: ['@regression', '@plano-acao'] }, () => {
     PlanoAcaoPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     PlanoAcaoPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    PlanoAcaoPage.clickIncluir();
-    PlanoAcaoPage.verifyTitle(PlanoAcaoPage.createTitle);
-    PlanoAcaoPage.clickVoltar();
-    cy.confirmModalVoltar();
+    PlanoAcaoPage
+    .clickIncluir()
+    .verifyTitle(PlanoAcaoPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -22,9 +22,8 @@ describe('Plano de Ação', { tags: ['@regression', '@plano-acao'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(PlanoAcaoPage.viewTitle);
-    
-    PlanoAcaoPage.clickVoltar();
+      .verifyTitle(PlanoAcaoPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -32,10 +31,8 @@ describe('Plano de Ação', { tags: ['@regression', '@plano-acao'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(PlanoAcaoPage.editTitle);
-    
-    PlanoAcaoPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(PlanoAcaoPage.editTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e copiar registro', () => {
@@ -43,10 +40,19 @@ describe('Plano de Ação', { tags: ['@regression', '@plano-acao'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .copyRecord()
-      .verifyTitle(PlanoAcaoPage.copyTitle);
-    
-    PlanoAcaoPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(PlanoAcaoPage.copyTitle)
+      .clickVoltar();
   });
+
+
+  it('Deve pesquisar e visualizar histórico', () => {
+    PlanoAcaoPage
+      .clickPesquisar()
+      .verifyTableHasData()
+      .viewHistoric()
+      .verifyModalTitle(PlanoAcaoPage.historicTitle)
+      .clickVoltar();    
+  });
+
 });
 

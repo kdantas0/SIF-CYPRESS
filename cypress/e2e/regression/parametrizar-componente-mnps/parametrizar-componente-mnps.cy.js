@@ -6,36 +6,35 @@ describe('Parametrizar Componente MNPS', { tags: ['@regression', '@parametrizar-
     ParametrizarComponenteMnpsPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     ParametrizarComponenteMnpsPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    ParametrizarComponenteMnpsPage.clickIncluir();
-    ParametrizarComponenteMnpsPage.verifyTitle(ParametrizarComponenteMnpsPage.createTitle);
-    ParametrizarComponenteMnpsPage.clickVoltar();
-    cy.confirmModalVoltar();
+    ParametrizarComponenteMnpsPage
+    .clickIncluir()
+    .verifyTitle(ParametrizarComponenteMnpsPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
     ParametrizarComponenteMnpsPage
+      .selectStatusMNPS()
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(ParametrizarComponenteMnpsPage.viewTitle);
-    
-    ParametrizarComponenteMnpsPage.clickVoltar();
+      .verifyTitle(ParametrizarComponenteMnpsPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
     ParametrizarComponenteMnpsPage
+      .selectStatusMNPS()
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(ParametrizarComponenteMnpsPage.editTitle);
-    
-    ParametrizarComponenteMnpsPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(ParametrizarComponenteMnpsPage.editTitle)
+      .clickVoltar();
   });
 });
 

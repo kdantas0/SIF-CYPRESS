@@ -1,12 +1,22 @@
 class BasePage {
   visit(path) {
-    cy.visit(path);
+    cy.visit(path, {
+      timeout: 60000,
+      failOnStatusCode: true,
+      retryOnStatusCodeFailure: true,
+      retryOnNetworkFailure: true
+    });
     cy.waitForPageLoad();
     return this;
   }
 
   verifyTitle(title) {
     cy.verifyPageTitle(title);
+    return this;
+  }
+
+  verifyModalTitle(title) {
+    cy.verifyModalTitle(title);
     return this;
   }
 
@@ -27,20 +37,39 @@ class BasePage {
     return this;
   }
 
-  viewRecord(rowIndex = 1) {
-    cy.clickTableAction(rowIndex, 'Visualizar o registro');
+  clickSalvar() {
+    cy.clickButton('SALVAR');
     cy.waitForPageLoad();
     return this;
   }
 
-  editRecord(rowIndex = 1) {
-    cy.clickTableAction(rowIndex, 'Editar o registro');
+  viewRecord(rowIndex = 1, actionTitle) {
+    if (actionTitle) {
+      cy.clickTableAction(rowIndex, actionTitle);
+    } else {
+      cy.clickTableAction(rowIndex, 'Visualizar o registro');
+    }
     cy.waitForPageLoad();
     return this;
   }
 
-  deleteRecord(rowIndex = 1) {
-    cy.clickTableAction(rowIndex, 'Excluir o registro');
+  editRecord(rowIndex = 1, actionTitle) {
+    if (actionTitle) {
+      cy.clickTableAction(rowIndex, actionTitle);
+    } else {
+      cy.clickTableAction(rowIndex, 'Editar o registro');
+    }
+    cy.waitForPageLoad();
+    return this;
+  }
+
+
+  deleteRecord(rowIndex = 1, actionTitle) {
+    if (actionTitle) {
+      cy.clickTableAction(rowIndex, actionTitle);
+    } else {
+      cy.clickTableAction(rowIndex, 'Excluir o registro');
+    }
     return this;
   }
 
@@ -49,13 +78,29 @@ class BasePage {
     return this;
   }
 
+  viewHistoric(rowIndex = 1) {
+    cy.clickTableAction(rowIndex, 'Exibir o Histórico');
+    cy.waitForPageLoad();
+    return this;
+  }
+
   verifyTableHasData() {
     cy.tableHasRows();
     return this;
   }
 
-  selectStatus(status) {
-    cy.selectOption('select[name="status"]', status);
+  selectOption(selector, value) {
+    cy.selectOption(selector, value);
+    return this;
+  }
+
+  fillInput(selector, value) {
+    cy.fillInput(selector, value);
+    return this;
+  }
+
+  fillSelect(selector, value) {
+    cy.fillSelect(selector, value);
     return this;
   }
 
@@ -64,10 +109,6 @@ class BasePage {
     return this;
   }
 
-  verifyModalVisible(text) {
-    cy.verifyModalVisible(text);
-    return this;
-  }
 }
 
 export default BasePage;

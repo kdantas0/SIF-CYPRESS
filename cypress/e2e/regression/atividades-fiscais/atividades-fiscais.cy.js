@@ -1,20 +1,20 @@
 import { AtividadesFiscaisPage } from '../../../support/pages';
-
+//verificar se no filtro precisa preencher
 describe('Atividades Fiscais', { tags: ['@regression', '@atividades-fiscais'] }, () => {
   beforeEach(() => {
     cy.login();
     AtividadesFiscaisPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     AtividadesFiscaisPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    AtividadesFiscaisPage.clickIncluir();
-    AtividadesFiscaisPage.verifyTitle(AtividadesFiscaisPage.createTitle);
-    AtividadesFiscaisPage.clickVoltar();
-    cy.confirmModalVoltar();
+    AtividadesFiscaisPage
+    .clickIncluir()
+    .verifyTitle(AtividadesFiscaisPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -22,9 +22,8 @@ describe('Atividades Fiscais', { tags: ['@regression', '@atividades-fiscais'] },
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(AtividadesFiscaisPage.viewTitle);
-    
-    AtividadesFiscaisPage.clickVoltar();
+      .verifyTitle(AtividadesFiscaisPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -32,10 +31,8 @@ describe('Atividades Fiscais', { tags: ['@regression', '@atividades-fiscais'] },
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(AtividadesFiscaisPage.editTitle);
-    
-    AtividadesFiscaisPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(AtividadesFiscaisPage.editTitle)
+      .clickVoltar();
   });
 });
 

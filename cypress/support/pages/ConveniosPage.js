@@ -6,6 +6,8 @@ class ConveniosPage extends BasePage {
   createTitle = 'Cadastrar Convênio';
   viewTitle = 'Visualizar Convênio';
   editTitle = 'Editar Convênio';
+  historicTitle = 'Histórico do Convênio';
+  deleteTitle = 'Exclusão de registro';
 
   navigate() {
     return this.visit(this.path);
@@ -13,7 +15,9 @@ class ConveniosPage extends BasePage {
 
   verifyListPage() {
     return this.verifyTitle(this.pageTitle);
-  }
+  } 
+
+
 }
 
 export default new ConveniosPage();

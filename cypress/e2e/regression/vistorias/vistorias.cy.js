@@ -6,7 +6,7 @@ describe('Vistorias', { tags: ['@regression', '@vistorias'] }, () => {
     VistoriasPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     VistoriasPage.verifyListPage();
   });
 
@@ -15,20 +15,20 @@ describe('Vistorias', { tags: ['@regression', '@vistorias'] }, () => {
       .clickPesquisarBtn()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(VistoriasPage.viewTitle);
-    
-    VistoriasPage.clickVoltar();
+      .verifyTitle(VistoriasPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar vistoria expirada e acessar reativar', () => {
     VistoriasPage
-      .selectSituacao('Expirada')
+      .selectOption('select[name="situacao_vistoria"]', 'Expirada')
       .clickPesquisarBtn()
       .verifyTableHasData()
       .reativarVistoria()
-      .verifyModalVisible('Reativar vistoria expirada');
+      .verifyModalTitle(VistoriasPage.reativarTitle)
+      .closeModal();
     
-    cy.get('.modal-footer button.btn-outline-secondary').contains('Cancelar').click({ force: true });
+   // cy.get('.modal-footer button.btn-outline-secondary').contains('Cancelar').click({ force: true });
   });
 });
 

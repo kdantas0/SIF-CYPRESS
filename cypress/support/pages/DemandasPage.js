@@ -6,7 +6,9 @@ class DemandasPage extends BasePage {
   createTitle = 'Cadastrar Demanda';
   viewTitle = 'Visualizar Demandas';
   editTitle = 'Editar Demandas';
-
+  deleteTitle = 'Exclusão de Demanda';
+  gerirTitle = 'Gerir demanda';
+  
   navigate() {
     return this.visit(this.path);
   }

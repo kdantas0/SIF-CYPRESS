@@ -13,6 +13,12 @@ class GerirPublicacaoPage extends BasePage {
   verifyListPage() {
     return this.verifyTitle(this.pageTitle);
   }
+
+  clickCriarLote() {
+    cy.clickButton('Criar Lote');
+    cy.waitForPageLoad();
+    return this;
+  }
 }
 
 export default new GerirPublicacaoPage();

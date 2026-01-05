@@ -6,16 +6,17 @@ describe('Agenda Fiscal', { tags: ['@regression', '@agenda-fiscal'] }, () => {
     AgendaFiscalPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     AgendaFiscalPage.verifyListPage();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
     AgendaFiscalPage
+      .selectOption(AgendaFiscalPage.seletorStatusAgenda, 'Agendada')
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(AgendaFiscalPage.viewTitle);
+      .verifyTitle(AgendaFiscalPage.viewTitle)
+      .clickVoltar();
   });
 });
-

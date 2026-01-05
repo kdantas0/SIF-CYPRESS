@@ -6,6 +6,8 @@ class AgendaPage extends BasePage {
   createTitle = 'Criar Gerir Agenda';
   viewTitle = 'Visualizar Gerir Agenda';
   editTitle = 'Edição de Gerir Agenda';
+  cancelTitle = 'Tem certeza que deseja cancelar a agenda?';
+  seletorStatus = 'select[name="status"]';
 
   navigate() {
     return this.visit(this.path);
@@ -15,10 +17,6 @@ class AgendaPage extends BasePage {
     return this.verifyTitle(this.pageTitle);
   }
 
-  selectStatusAgendada() {
-    cy.get('select[name="status"]').select('Agendada');
-    return this;
-  }
 }
 
 export default new AgendaPage();

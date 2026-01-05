@@ -6,43 +6,43 @@ describe('Agenda', { tags: ['@regression', '@agenda'] }, () => {
     AgendaPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     AgendaPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
     AgendaPage.clickIncluir();
     AgendaPage.verifyTitle(AgendaPage.createTitle);
-    AgendaPage.clickVoltar();
+   
   });
 
   it('Deve pesquisar e visualizar registro', () => {
     AgendaPage
-      .selectStatusAgendada()
+    .selectOption(AgendaPage.seletorStatus, 'Agendada')
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(AgendaPage.viewTitle);
-    
-    cy.contains('button', 'VOLTAR').click();
+      .verifyTitle(AgendaPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
     AgendaPage
-      .selectStatusAgendada()
+      .selectOption(AgendaPage.seletorStatus, 'Agendada')
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(AgendaPage.editTitle);
-  });
+      .verifyTitle(AgendaPage.editTitle)
+      .clickVoltar();
+    });
 
-  it('Deve exibir modal de cancelamento', () => {
+  it('Deve pesquisar e cancelar registro', () => {
     AgendaPage
-      .selectStatusAgendada()
+      .selectOption(AgendaPage.seletorStatus, 'Agendada')
       .clickPesquisar()
       .verifyTableHasData()
       .cancelRecord()
-      .verifyModalVisible('Tem certeza que deseja cancelar a agenda?')
+      .verifyModalTitle(AgendaPage.cancelTitle)
       .closeModal();
   });
 });

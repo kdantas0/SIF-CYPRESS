@@ -6,15 +6,15 @@ describe('Parâmetros para Gerir Demandas', { tags: ['@regression', '@parametros
     ParametrosGerirDemandaPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     ParametrosGerirDemandaPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    ParametrosGerirDemandaPage.clickIncluir();
-    ParametrosGerirDemandaPage.verifyTitle(ParametrosGerirDemandaPage.createTitle);
-    ParametrosGerirDemandaPage.clickVoltar();
-    cy.confirmModalVoltar();
+    ParametrosGerirDemandaPage
+    .clickIncluir()
+    .verifyTitle(ParametrosGerirDemandaPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -22,9 +22,9 @@ describe('Parâmetros para Gerir Demandas', { tags: ['@regression', '@parametros
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(ParametrosGerirDemandaPage.viewTitle);
+      .verifyTitle(ParametrosGerirDemandaPage.viewTitle)
+      .clickVoltar();
     
-    ParametrosGerirDemandaPage.clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -32,10 +32,19 @@ describe('Parâmetros para Gerir Demandas', { tags: ['@regression', '@parametros
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(ParametrosGerirDemandaPage.editTitle);
-    
-    ParametrosGerirDemandaPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(ParametrosGerirDemandaPage.editTitle)
+      .clickVoltar();
   });
+
+
+  it('Deve pesquisar e visualizar histórico', () => {
+    ParametrosGerirDemandaPage
+      .clickPesquisar()
+      .verifyTableHasData()
+      .viewHistoric()
+      .verifyModalTitle(ParametrosGerirDemandaPage.historicTitle)
+      .clickVoltar();    
+  });
+
 });
 

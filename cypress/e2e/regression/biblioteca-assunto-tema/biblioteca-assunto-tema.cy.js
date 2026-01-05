@@ -6,7 +6,7 @@ describe('Biblioteca Assunto e Tema', { tags: ['@regression', '@biblioteca-assun
     BibliotecaAssuntoTemaPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     BibliotecaAssuntoTemaPage.verifyListPage();
   });
 

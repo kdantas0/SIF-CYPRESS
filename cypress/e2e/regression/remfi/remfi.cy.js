@@ -6,27 +6,28 @@ describe('REMFI', { tags: ['@regression', '@remfi'] }, () => {
     RemfiPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     RemfiPage.verifyListPage();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
     RemfiPage
+      .selectOption(RemfiPage.seletorSituacao, 'Liberado para edição')
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(RemfiPage.viewTitle);
+      .verifyTitle(RemfiPage.viewTitle)
   });
 
   it('Deve pesquisar e conferir registro', () => {
     RemfiPage
+      .selectOption(RemfiPage.seletorSituacao, 'Liberado para edição')
       .clickPesquisar()
       .verifyTableHasData()
       .conferirRecord()
-      .verifyTitle(RemfiPage.conferirTitle);
-    
-    RemfiPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(RemfiPage.conferirTitle)
+      .clickVoltar();
   });
+
 });
 

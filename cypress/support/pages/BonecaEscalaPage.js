@@ -5,7 +5,10 @@ class BonecaEscalaPage extends BasePage {
   pageTitle = 'Pesquisar Boneca de Escala';
   viewTitle = 'Visualizar Boneca de Escala';
   editTitle = 'Alterar Boneca de Escala';
-
+  viewAction = 'Visualizar boneca';
+  editAction = 'Editar boneca';
+  seletorStatus = 'select[name="status"]';
+  
   navigate() {
     return this.visit(this.path);
   }
@@ -14,22 +17,6 @@ class BonecaEscalaPage extends BasePage {
     return this.verifyTitle(this.pageTitle);
   }
 
-  selectStatusLiberada() {
-    cy.get('select[name="status"]').select('Liberada');
-    return this;
-  }
-
-  viewRecord(rowIndex = 1) {
-    cy.clickTableAction(rowIndex, 'Visualizar boneca');
-    cy.waitForPageLoad();
-    return this;
-  }
-
-  editRecord(rowIndex = 1) {
-    cy.clickTableAction(rowIndex, 'Editar boneca');
-    cy.waitForPageLoad();
-    return this;
-  }
 }
 
 export default new BonecaEscalaPage();

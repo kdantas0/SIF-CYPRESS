@@ -6,15 +6,15 @@ describe('Demandas', { tags: ['@regression', '@demandas'] }, () => {
     DemandasPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     DemandasPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    DemandasPage.clickIncluir();
-    DemandasPage.verifyTitle(DemandasPage.createTitle);
-    DemandasPage.clickVoltar();
-    cy.confirmModalVoltar();
+    DemandasPage
+    .clickIncluir()
+    .verifyTitle(DemandasPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -22,9 +22,8 @@ describe('Demandas', { tags: ['@regression', '@demandas'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(DemandasPage.viewTitle);
-    
-    DemandasPage.clickVoltar();
+      .verifyTitle(DemandasPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -32,18 +31,16 @@ describe('Demandas', { tags: ['@regression', '@demandas'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(DemandasPage.editTitle);
-    
-    DemandasPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(DemandasPage.editTitle)
+      .clickVoltar()
   });
 
-  it('Deve exibir modal de exclusão', () => {
+  it('Deve pesquisar e excluir o registro', () => {
     DemandasPage
       .clickPesquisar()
       .verifyTableHasData()
       .deleteRecord()
-      .verifyModalVisible('Exclusão de Demanda')
+      .verifyModalTitle(DemandasPage.deleteTitle)
       .closeModal();
   });
 
@@ -51,9 +48,9 @@ describe('Demandas', { tags: ['@regression', '@demandas'] }, () => {
     DemandasPage
       .clickPesquisar()
       .verifyTableHasData()
-      .gerirDemanda();
-    
-    cy.contains('Gerir demanda').should('be.visible');
+      .gerirDemanda()
+      .verifyModalTitle(DemandasPage.gerirTitle)
+      .closeModal();
   });
 });
 

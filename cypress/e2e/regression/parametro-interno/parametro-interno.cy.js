@@ -6,15 +6,15 @@ describe('Parâmetro Interno', { tags: ['@regression', '@parametro-interno'] }, 
     ParametroInternoPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     ParametroInternoPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    ParametroInternoPage.clickIncluir();
-    ParametroInternoPage.verifyTitle(ParametroInternoPage.createTitle);
-    ParametroInternoPage.clickVoltar();
-    cy.confirmModalVoltar();
+    ParametroInternoPage
+    .clickIncluir()
+    .verifyTitle(ParametroInternoPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -22,10 +22,8 @@ describe('Parâmetro Interno', { tags: ['@regression', '@parametro-interno'] }, 
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(ParametroInternoPage.editTitle);
-    
-    ParametroInternoPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(ParametroInternoPage.editTitle)
+      .clickVoltar();
   });
 });
 

@@ -6,15 +6,15 @@ describe('Perguntas e Respostas', { tags: ['@regression', '@perguntas-respostas'
     PerguntasRespostasPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     PerguntasRespostasPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    PerguntasRespostasPage.clickIncluir();
-    PerguntasRespostasPage.verifyTitle(PerguntasRespostasPage.createTitle);
-    PerguntasRespostasPage.clickVoltar();
-    cy.confirmModalVoltar();
+    PerguntasRespostasPage
+    .clickIncluir()
+    .verifyTitle(PerguntasRespostasPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -22,9 +22,8 @@ describe('Perguntas e Respostas', { tags: ['@regression', '@perguntas-respostas'
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(PerguntasRespostasPage.viewTitle);
-    
-    PerguntasRespostasPage.clickVoltar();
+      .verifyTitle(PerguntasRespostasPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -32,10 +31,8 @@ describe('Perguntas e Respostas', { tags: ['@regression', '@perguntas-respostas'
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(PerguntasRespostasPage.editTitle);
-    
-    PerguntasRespostasPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(PerguntasRespostasPage.editTitle)
+      .clickVoltar();
   });
 });
 

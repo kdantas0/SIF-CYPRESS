@@ -6,36 +6,35 @@ describe('Abrangência de Atendimento', { tags: ['@regression', '@abrangencia-at
     AbrangenciaAtendimentoPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     AbrangenciaAtendimentoPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    AbrangenciaAtendimentoPage.clickIncluir();
-    AbrangenciaAtendimentoPage.verifyTitle(AbrangenciaAtendimentoPage.createTitle);
-    AbrangenciaAtendimentoPage.clickVoltar();
-    cy.confirmModalVoltar();
+    AbrangenciaAtendimentoPage
+    .clickIncluir()
+    .verifyTitle(AbrangenciaAtendimentoPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
     AbrangenciaAtendimentoPage
+      .fillSelect(AbrangenciaAtendimentoPage.seletorRegional, 'Todas')
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(AbrangenciaAtendimentoPage.viewTitle);
-    
-    AbrangenciaAtendimentoPage.clickVoltar();
+      .verifyTitle(AbrangenciaAtendimentoPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
     AbrangenciaAtendimentoPage
+      .fillSelect(AbrangenciaAtendimentoPage.seletorRegional, 'Todas')
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(AbrangenciaAtendimentoPage.editTitle);
-    
-    AbrangenciaAtendimentoPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(AbrangenciaAtendimentoPage.editTitle)
+      .clickVoltar();
   });
 });
 

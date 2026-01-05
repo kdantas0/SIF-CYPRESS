@@ -6,26 +6,27 @@ describe('Boneca de Escala', { tags: ['@regression', '@boneca-escala'] }, () => 
     BonecaEscalaPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     BonecaEscalaPage.verifyListPage();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
     BonecaEscalaPage
-      .selectStatusLiberada()
+      .selectOption(BonecaEscalaPage.seletorStatus, 'Liberada')
       .clickPesquisar()
       .verifyTableHasData()
-      .viewRecord()
-      .verifyTitle(BonecaEscalaPage.viewTitle);
+      .viewRecord(1, BonecaEscalaPage.viewAction)
+      .verifyTitle(BonecaEscalaPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
     BonecaEscalaPage
-      .selectStatusLiberada()
+      .selectOption(BonecaEscalaPage.seletorStatus, 'Liberada')
       .clickPesquisar()
       .verifyTableHasData()
-      .editRecord()
-      .verifyTitle(BonecaEscalaPage.editTitle);
+      .editRecord(1, BonecaEscalaPage.editAction)
+      .verifyTitle(BonecaEscalaPage.editTitle)
+      .clickVoltar();
   });
 });
-

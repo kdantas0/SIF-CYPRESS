@@ -6,15 +6,15 @@ describe('Matriz de Prioridade', { tags: ['@regression', '@matriz-prioridade'] }
     MatrizPrioridadePage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     MatrizPrioridadePage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    MatrizPrioridadePage.clickIncluir();
-    MatrizPrioridadePage.verifyTitle(MatrizPrioridadePage.createTitle);
-    MatrizPrioridadePage.clickVoltar();
-    cy.confirmModalVoltar();
+    MatrizPrioridadePage
+    .clickIncluir()
+    .verifyTitle(MatrizPrioridadePage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -22,9 +22,8 @@ describe('Matriz de Prioridade', { tags: ['@regression', '@matriz-prioridade'] }
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(MatrizPrioridadePage.viewTitle);
-    
-    MatrizPrioridadePage.clickVoltar();
+      .verifyTitle(MatrizPrioridadePage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -32,10 +31,8 @@ describe('Matriz de Prioridade', { tags: ['@regression', '@matriz-prioridade'] }
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(MatrizPrioridadePage.editTitle);
-    
-    MatrizPrioridadePage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(MatrizPrioridadePage.editTitle)
+      .clickVoltar();
   });
 });
 

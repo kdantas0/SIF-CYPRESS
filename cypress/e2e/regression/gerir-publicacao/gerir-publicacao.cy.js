@@ -1,20 +1,20 @@
 import { GerirPublicacaoPage } from '../../../support/pages';
-
+//so funciona quando roda separado only
 describe('Gerir Publicação', { tags: ['@regression', '@gerir-publicacao'] }, () => {
   beforeEach(() => {
     cy.login();
     GerirPublicacaoPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     GerirPublicacaoPage.verifyListPage();
   });
 
-  it('Deve acessar tela de Incluir', () => {
-    GerirPublicacaoPage.clickIncluir();
-    GerirPublicacaoPage.verifyTitle(GerirPublicacaoPage.createTitle);
-    GerirPublicacaoPage.clickVoltar();
-    cy.confirmModalVoltar();
+  it('Deve acessar tela Criar Lote ', () => {
+    GerirPublicacaoPage
+    .clickCriarLote()
+    .verifyTitle(GerirPublicacaoPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -22,9 +22,8 @@ describe('Gerir Publicação', { tags: ['@regression', '@gerir-publicacao'] }, (
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(GerirPublicacaoPage.viewTitle);
-    
-    GerirPublicacaoPage.clickVoltar();
+      .verifyTitle(GerirPublicacaoPage.viewTitle)
+      .clickVoltar();
   });
 });
 

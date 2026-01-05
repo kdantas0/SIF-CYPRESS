@@ -6,18 +6,18 @@ describe('Listar Escala Fiscal', { tags: ['@regression', '@listar-escala-fiscal'
     ListarEscalaFiscalPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     ListarEscalaFiscalPage.verifyListPage();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
     ListarEscalaFiscalPage
+      .fillInput(ListarEscalaFiscalPage.seletorDataInicio, '2025-03-15')
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(ListarEscalaFiscalPage.viewTitle);
-    
-    ListarEscalaFiscalPage.clickVoltar();
+      .verifyTitle(ListarEscalaFiscalPage.viewTitle)
+      .clickVoltar();
   });
 });
 

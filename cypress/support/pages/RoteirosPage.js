@@ -2,10 +2,11 @@ import BasePage from './BasePage';
 
 class RoteirosPage extends BasePage {
   path = '/roteiros';
-  pageTitle = 'Pesquisar Roteiros';
-  createTitle = 'Criar Roteiro';
+  pageTitle = 'Consultar Roteiro';
+  createTitle = 'Cadastrar Roteiro';
   viewTitle = 'Visualizar Roteiro';
   editTitle = 'Editar Roteiro';
+  deleteTitle = 'Exclusão de Parametrização de Roteiro';
 
   navigate() {
     return this.visit(this.path);

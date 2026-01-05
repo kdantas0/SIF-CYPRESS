@@ -6,15 +6,15 @@ describe('Despacho Padrão', { tags: ['@regression', '@despacho-padrao'] }, () =
     DespachoPadraoPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     DespachoPadraoPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    DespachoPadraoPage.clickIncluir();
-    DespachoPadraoPage.verifyTitle(DespachoPadraoPage.createTitle);
-    DespachoPadraoPage.clickVoltar();
-    cy.confirmModalVoltar();
+    DespachoPadraoPage
+    .clickIncluir()
+    .verifyTitle(DespachoPadraoPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -22,9 +22,8 @@ describe('Despacho Padrão', { tags: ['@regression', '@despacho-padrao'] }, () =
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(DespachoPadraoPage.viewTitle);
-    
-    DespachoPadraoPage.clickVoltar();
+      .verifyTitle(DespachoPadraoPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -32,10 +31,18 @@ describe('Despacho Padrão', { tags: ['@regression', '@despacho-padrao'] }, () =
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(DespachoPadraoPage.editTitle);
-    
-    DespachoPadraoPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(DespachoPadraoPage.editTitle)
+      .clickVoltar();
   });
+
+  it('Deve pesquisar e visualizar histórico', () => {
+    DespachoPadraoPage
+      .clickPesquisar()
+      .verifyTableHasData()
+      .viewHistoric()
+      .verifyModalTitle(DespachoPadraoPage.historicTitle)
+      .clickVoltar();
+  });
+
 });
 

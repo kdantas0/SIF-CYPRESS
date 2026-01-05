@@ -6,7 +6,7 @@ describe('Gerir Autos', { tags: ['@regression', '@autos'] }, () => {
     GerirAutosPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     GerirAutosPage.verifyListPage();
   });
 
@@ -15,9 +15,9 @@ describe('Gerir Autos', { tags: ['@regression', '@autos'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .clickCodigoAuto();
-    
     cy.get('h5').should('contain.text', 'Visualizar Demanda');
-    GerirAutosPage.closeAutoModal();
+    GerirAutosPage.clickVoltar();
+
   });
 });
 

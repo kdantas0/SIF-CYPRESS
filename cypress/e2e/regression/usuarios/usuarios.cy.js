@@ -6,13 +6,15 @@ describe('Usuários', { tags: ['@regression', '@usuarios'] }, () => {
     UsuariosPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     UsuariosPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    UsuariosPage.clickIncluir();
-    UsuariosPage.verifyTitle(UsuariosPage.createTitle);
+    UsuariosPage
+    .clickIncluir()
+    .verifyTitle(UsuariosPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -20,7 +22,8 @@ describe('Usuários', { tags: ['@regression', '@usuarios'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(UsuariosPage.viewTitle);
+      .verifyTitle(UsuariosPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -28,7 +31,8 @@ describe('Usuários', { tags: ['@regression', '@usuarios'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(UsuariosPage.editTitle);
+      .verifyTitle(UsuariosPage.editTitle)
+      .clickVoltar();
   });
 });
 

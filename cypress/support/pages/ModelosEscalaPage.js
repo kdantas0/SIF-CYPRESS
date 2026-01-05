@@ -6,6 +6,7 @@ class ModelosEscalaPage extends BasePage {
   createTitle = 'Cadastrar Modelos de Escala';
   viewTitle = 'Visualizar Modelo de Escala';
   editTitle = 'Editar Modelo de Escala';
+historicTitle = 'Histórico do Modelo de Escala';
 
   navigate() {
     return this.visit(this.path);

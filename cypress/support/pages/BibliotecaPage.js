@@ -5,6 +5,7 @@ class BibliotecaPage extends BasePage {
   pageTitle = 'Pesquisar Biblioteca';
   viewTitle = 'Visualizar Item da Biblioteca';
   editTitle = 'Editar Item de Biblioteca';
+seletorBiblioteca = 'input[name="ids"]';
 
   navigate() {
     return this.visit(this.path);
@@ -13,7 +14,7 @@ class BibliotecaPage extends BasePage {
   verifyListPage() {
     return this.verifyTitle(this.pageTitle);
   }
+
 }
 
 export default new BibliotecaPage();
-

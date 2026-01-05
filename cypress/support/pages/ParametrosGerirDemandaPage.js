@@ -6,6 +6,7 @@ class ParametrosGerirDemandaPage extends BasePage {
   createTitle = 'Cadastro de Parâmetros para Gerir Demandas';
   viewTitle = 'Visualizar Parâmetros para Gerir Demandas';
   editTitle = 'Edição de Parâmetros para Gerir Demandas';
+  historicTitle = 'Histórico de Cadastro de Parâmetros';
 
   navigate() {
     return this.visit(this.path);

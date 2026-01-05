@@ -6,6 +6,8 @@ class UsuariosPage extends BasePage {
   createTitle = 'Criar Usuário';
   viewTitle = 'Visualizar Usuário';
   editTitle = 'Editar Usuário';
+  historicTitle = 'Histórico do Usuário';
+  deleteTitle = 'Exclusão de Usuário';
 
   navigate() {
     return this.visit(this.path);

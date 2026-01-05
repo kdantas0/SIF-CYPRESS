@@ -1,15 +1,23 @@
 const { defineConfig } = require('cypress');
 
 module.exports = defineConfig({
+  reporter: "cypress-mochawesome-reporter",
+  reporterOptions: {
+    reportDir: "cypress/reports",
+    charts: true,
+    overwrite: false,
+    embeddedScreenshots: true,
+    inlineAssets: true
+  },
   e2e: {
     baseUrl: process.env.CYPRESS_BASE_URL || 'http://localhost:5173',
     viewportWidth: 1366,
     viewportHeight: 768,
     defaultCommandTimeout: 10000,
-    requestTimeout: 10000,
-    responseTimeout: 30000,
+    requestTimeout: 30000,
+    responseTimeout: 60000,
     pageLoadTimeout: 60000,
-    video: false,
+    video: true,
     screenshotOnRunFailure: true,
     screenshotsFolder: 'cypress/screenshots',
     videosFolder: 'cypress/videos',
@@ -24,7 +32,7 @@ module.exports = defineConfig({
     },
     setupNodeEvents(on, config) {
       require('@cypress/grep/src/plugin')(config);
-      
+      require("cypress-mochawesome-reporter/plugin")(on);
       const envFile = require('./cypress.env.json');
       if (envFile.baseUrl) {
         config.baseUrl = envFile.baseUrl;

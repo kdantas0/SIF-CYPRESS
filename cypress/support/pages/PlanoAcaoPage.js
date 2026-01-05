@@ -7,6 +7,7 @@ class PlanoAcaoPage extends BasePage {
   viewTitle = 'Visualizar Plano de Ação';
   editTitle = 'Editar Plano de Ação';
   copyTitle = 'Copiar Plano de Ação';
+  historicTitle = 'Histórico do Plano de Ação';
 
   navigate() {
     return this.visit(this.path);

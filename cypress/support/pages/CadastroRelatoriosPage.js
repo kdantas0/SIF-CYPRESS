@@ -6,6 +6,8 @@ class CadastroRelatoriosPage extends BasePage {
   createTitle = 'Cadastro de Relatório';
   viewTitle = 'Visualizar Relatório';
   editTitle = 'Edição de Relatório';
+  viewAction = 'Visualizar o relatório';
+  editAction = 'Editar o relatório';
 
   navigate() {
     return this.visit(this.path);
@@ -14,6 +16,8 @@ class CadastroRelatoriosPage extends BasePage {
   verifyListPage() {
     return this.verifyTitle(this.pageTitle);
   }
+
+
 }
 
 export default new CadastroRelatoriosPage();

@@ -6,7 +6,8 @@ class AbrangenciaAtendimentoPage extends BasePage {
   createTitle = 'Criar Abrangência de Atendimento';
   viewTitle = 'Visualizar Abrangência de Atendimento';
   editTitle = 'Cadastrar Abrangência de Atendimento';
-
+  seletorRegional = 'input[name="ids_regionais"]';
+  
   navigate() {
     return this.visit(this.path);
   }
@@ -14,6 +15,8 @@ class AbrangenciaAtendimentoPage extends BasePage {
   verifyListPage() {
     return this.verifyTitle(this.pageTitle);
   }
+
+
 }
 
 export default new AbrangenciaAtendimentoPage();

@@ -3,7 +3,8 @@ import BasePage from './BasePage';
 class GerirAutosPage extends BasePage {
   path = '/gerir-autos';
   pageTitle = 'Pesquisar Autos';
-
+  viewTitle = 'Visualizar Autos';
+  
   navigate() {
     return this.visit(this.path);
   }
@@ -23,10 +24,7 @@ class GerirAutosPage extends BasePage {
     return this;
   }
 
-  closeAutoModal() {
-    cy.get('.modal.show .btn.voltar').last().click();
-    return this;
-  }
+
 }
 
 export default new GerirAutosPage();

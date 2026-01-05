@@ -6,13 +6,15 @@ describe('Questionários', { tags: ['@regression', '@questionarios'] }, () => {
     QuestionariosPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     QuestionariosPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    QuestionariosPage.clickIncluir();
-    QuestionariosPage.verifyTitle(QuestionariosPage.createTitle);
+    QuestionariosPage
+    .clickIncluir()
+    .verifyTitle(QuestionariosPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -20,7 +22,8 @@ describe('Questionários', { tags: ['@regression', '@questionarios'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(QuestionariosPage.viewTitle);
+     .verifyTitle(QuestionariosPage.viewTitle)
+     .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -28,7 +31,18 @@ describe('Questionários', { tags: ['@regression', '@questionarios'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(QuestionariosPage.editTitle);
+      .verifyTitle(QuestionariosPage.editTitle)
+      .clickVoltar();
+  });
+
+
+  it('Deve pesquisar e excluir registro', () => {
+    QuestionariosPage
+      .clickPesquisar()
+      .verifyTableHasData()
+      .deleteRecord()
+      .verifyModalTitle(QuestionariosPage.deleteTitle)
+      .closeModal();
   });
 });
 

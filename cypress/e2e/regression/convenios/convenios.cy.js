@@ -6,15 +6,15 @@ describe('Convênios', { tags: ['@regression', '@convenios'] }, () => {
     ConveniosPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     ConveniosPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    ConveniosPage.clickIncluir();
-    ConveniosPage.verifyTitle(ConveniosPage.createTitle);
-    ConveniosPage.clickVoltar();
-    cy.confirmModalVoltar();
+    ConveniosPage
+      .clickIncluir()
+      .verifyTitle(ConveniosPage.createTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -22,9 +22,8 @@ describe('Convênios', { tags: ['@regression', '@convenios'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(ConveniosPage.viewTitle);
-    
-    ConveniosPage.clickVoltar();
+      .verifyTitle(ConveniosPage.viewTitle)
+      .clickVoltar()
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -32,10 +31,27 @@ describe('Convênios', { tags: ['@regression', '@convenios'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(ConveniosPage.editTitle);
-    
-    ConveniosPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(ConveniosPage.editTitle)
+      .clickVoltar();
   });
+
+  it('Deve pesquisar e visualizar histórico', () => {
+    ConveniosPage
+      .clickPesquisar()
+      .verifyTableHasData()
+      .viewHistoric()
+      .verifyModalTitle(ConveniosPage.historicTitle)
+      .clickVoltar();
+  });
+
+  it('Deve pesquisar e excluir registro', () => {
+    ConveniosPage
+      .clickPesquisar()
+      .verifyTableHasData()
+      .deleteRecord()
+      .verifyModalTitle(ConveniosPage.deleteTitle)
+      .closeModal();
+  });
+
 });
 

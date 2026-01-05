@@ -3,6 +3,7 @@ import BasePage from './BasePage';
 class RelatoriosPage extends BasePage {
   path = '/relatorios';
   pageTitle = 'Relatórios';
+  deleteTitle = 'Exclusão de registro';
 
   navigate() {
     return this.visit(this.path);

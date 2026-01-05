@@ -5,7 +5,8 @@ class DespachoPadraoPage extends BasePage {
   pageTitle = 'Pesquisar Despacho Padrão';
   createTitle = 'Cadastrar Despacho Padrão';
   viewTitle = 'Visualizar Despacho Padrão';
-  editTitle = 'Editar Despacho Padrão';
+  editTitle = 'Editar  Despacho Padrão';
+  historicTitle = 'Histórico do Despacho Padrão';
 
   navigate() {
     return this.visit(this.path);

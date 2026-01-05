@@ -1,9 +1,11 @@
 import BasePage from './BasePage';
 
 class VistoriasPage extends BasePage {
+
   path = '/vistorias';
   pageTitle = 'Pesquisar Vistorias';
   viewTitle = 'Vistoria';
+  reativarTitle = 'Reativar vistoria expirada';
 
   navigate() {
     return this.visit(this.path);
@@ -20,16 +22,11 @@ class VistoriasPage extends BasePage {
     return this;
   }
 
-  selectSituacao(situacao) {
-    cy.get('select[name="situacao_vistoria"]').select(situacao);
-    return this;
-  }
-
   reativarVistoria(rowIndex = 1) {
     cy.clickTableAction(rowIndex, 'Reativar Vistoria');
     return this;
   }
 }
 
-export default new VistoriasPage();
 
+export default new VistoriasPage();

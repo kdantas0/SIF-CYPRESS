@@ -6,13 +6,15 @@ describe('Períodos', { tags: ['@regression', '@periodos'] }, () => {
     PeriodosPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     PeriodosPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    PeriodosPage.clickIncluir();
-    PeriodosPage.verifyTitle(PeriodosPage.createTitle);
+    PeriodosPage
+    .clickIncluir()
+    .verifyTitle(PeriodosPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -20,7 +22,8 @@ describe('Períodos', { tags: ['@regression', '@periodos'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(PeriodosPage.viewTitle);
+      .verifyTitle(PeriodosPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -28,7 +31,8 @@ describe('Períodos', { tags: ['@regression', '@periodos'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(PeriodosPage.editTitle);
+      .verifyTitle(PeriodosPage.editTitle)
+      .clickVoltar();
   });
 });
 

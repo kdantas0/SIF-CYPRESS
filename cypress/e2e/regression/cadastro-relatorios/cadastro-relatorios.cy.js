@@ -6,36 +6,33 @@ describe('Cadastro de Relatórios', { tags: ['@regression', '@cadastro-relatorio
     CadastroRelatoriosPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     CadastroRelatoriosPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    CadastroRelatoriosPage.clickIncluir();
-    CadastroRelatoriosPage.verifyTitle(CadastroRelatoriosPage.createTitle);
-    CadastroRelatoriosPage.clickVoltar();
-    cy.confirmModalVoltar();
+    CadastroRelatoriosPage
+    .clickIncluir()
+    .verifyTitle(CadastroRelatoriosPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
     CadastroRelatoriosPage
       .clickPesquisar()
       .verifyTableHasData()
-      .viewRecord()
-      .verifyTitle(CadastroRelatoriosPage.viewTitle);
-    
-    CadastroRelatoriosPage.clickVoltar();
+      .viewRecord(1, CadastroRelatoriosPage.viewAction)
+      .verifyTitle(CadastroRelatoriosPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
     CadastroRelatoriosPage
       .clickPesquisar()
       .verifyTableHasData()
-      .editRecord()
-      .verifyTitle(CadastroRelatoriosPage.editTitle);
-    
-    CadastroRelatoriosPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .editRecord(1, CadastroRelatoriosPage.editAction)
+      .verifyTitle(CadastroRelatoriosPage.editTitle)  
+      .clickVoltar();
   });
 });
 

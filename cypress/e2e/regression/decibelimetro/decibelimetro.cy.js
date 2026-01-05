@@ -6,15 +6,15 @@ describe('Decibelímetro', { tags: ['@regression', '@decibelimetro'] }, () => {
     DecibelimetroPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     DecibelimetroPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    DecibelimetroPage.clickIncluir();
-    DecibelimetroPage.verifyTitle(DecibelimetroPage.createTitle);
-    DecibelimetroPage.clickVoltar();
-    cy.confirmModalVoltar();
+    DecibelimetroPage
+    .clickIncluir()
+    .verifyTitle(DecibelimetroPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -22,9 +22,8 @@ describe('Decibelímetro', { tags: ['@regression', '@decibelimetro'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(DecibelimetroPage.viewTitle);
-    
-    DecibelimetroPage.clickVoltar();
+      .verifyTitle(DecibelimetroPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -32,10 +31,8 @@ describe('Decibelímetro', { tags: ['@regression', '@decibelimetro'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(DecibelimetroPage.editTitle);
-    
-    DecibelimetroPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(DecibelimetroPage.editTitle)
+      .clickVoltar();
   });
 });
 

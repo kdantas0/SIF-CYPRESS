@@ -6,7 +6,7 @@ describe('Gerir Fiscal Gestão', { tags: ['@regression', '@gerir-fiscal-gestao']
     GerirFiscalGestaoPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     GerirFiscalGestaoPage.verifyListPage();
   });
 
@@ -16,15 +16,13 @@ describe('Gerir Fiscal Gestão', { tags: ['@regression', '@gerir-fiscal-gestao']
       .verifyTableHasData();
   });
 
-  it('Deve acessar transferir agenda', () => {
+  it('Deve pesquisar e gerenciar o registro', () => {
     GerirFiscalGestaoPage
       .clickPesquisar()
       .verifyTableHasData()
-      .transferirAgenda()
-      .verifyTitle(GerirFiscalGestaoPage.transferirTitle);
-    
-    GerirFiscalGestaoPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .gerenciarRegistro()
+      .verifyModalTitle(GerirFiscalGestaoPage.gerenciarRegistroTitle)
+      .closeModal();
   });
 });
 

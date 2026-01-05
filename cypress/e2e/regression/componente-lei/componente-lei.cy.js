@@ -6,15 +6,15 @@ describe('Componente de Lei', { tags: ['@regression', '@componente-lei'] }, () =
     ComponenteLeiPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     ComponenteLeiPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    ComponenteLeiPage.clickIncluir();
-    ComponenteLeiPage.verifyTitle(ComponenteLeiPage.createTitle);
-    ComponenteLeiPage.clickVoltar();
-    cy.confirmModalVoltar();
+    ComponenteLeiPage
+      .clickIncluir()
+      .verifyTitle(ComponenteLeiPage.createTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -22,20 +22,17 @@ describe('Componente de Lei', { tags: ['@regression', '@componente-lei'] }, () =
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(ComponenteLeiPage.viewTitle);
-    
-    ComponenteLeiPage.clickVoltar();
-  });
+      .verifyTitle(ComponenteLeiPage.viewTitle)
+      .clickVoltar();
+ });
 
   it('Deve pesquisar e editar registro', () => {
     ComponenteLeiPage
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(ComponenteLeiPage.editTitle);
-    
-    ComponenteLeiPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(ComponenteLeiPage.editTitle)
+      .clickVoltar();
   });
 });
 

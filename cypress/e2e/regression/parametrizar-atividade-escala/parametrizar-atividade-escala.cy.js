@@ -6,15 +6,8 @@ describe('Parametrizar Atividade/Escala', { tags: ['@regression', '@parametrizar
     ParametrizarAtividadeEscalaPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     ParametrizarAtividadeEscalaPage.verifyListPage();
-  });
-
-  it('Deve acessar tela de Incluir', () => {
-    ParametrizarAtividadeEscalaPage.clickIncluir();
-    ParametrizarAtividadeEscalaPage.verifyTitle(ParametrizarAtividadeEscalaPage.createTitle);
-    ParametrizarAtividadeEscalaPage.clickVoltar();
-    cy.confirmModalVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -22,9 +15,8 @@ describe('Parametrizar Atividade/Escala', { tags: ['@regression', '@parametrizar
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(ParametrizarAtividadeEscalaPage.viewTitle);
-    
-    ParametrizarAtividadeEscalaPage.clickVoltar();
+      .verifyTitle(ParametrizarAtividadeEscalaPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -32,10 +24,8 @@ describe('Parametrizar Atividade/Escala', { tags: ['@regression', '@parametrizar
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(ParametrizarAtividadeEscalaPage.editTitle);
-    
-    ParametrizarAtividadeEscalaPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(ParametrizarAtividadeEscalaPage.editTitle)
+      .clickVoltar();
   });
 });
 

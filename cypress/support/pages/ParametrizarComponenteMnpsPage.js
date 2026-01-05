@@ -14,6 +14,14 @@ class ParametrizarComponenteMnpsPage extends BasePage {
   verifyListPage() {
     return this.verifyTitle(this.pageTitle);
   }
+
+  selectStatusMNPS() {
+    cy.get('select[name="status"]:not([disabled])')
+    .select('0'); // Todos 
+    return this;
+  }
+
+
 }
 
 export default new ParametrizarComponenteMnpsPage();

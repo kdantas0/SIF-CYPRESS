@@ -5,6 +5,7 @@ class PalavrasEquivalentesPage extends BasePage {
   pageTitle = 'Pesquisa de Palavras Equivalentes';
   createTitle = 'Cadastro de Palavras Equivalentes';
   editTitle = 'Edição de Palavras Equivalentes';
+  deleteTitle = 'Exclusão de registro';
 
   navigate() {
     return this.visit(this.path);

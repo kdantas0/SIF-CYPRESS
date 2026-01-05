@@ -93,7 +93,7 @@ DemandasPage
 - `cy.clickTableAction(row, title)` - Ação em tabela
 - `cy.searchAndWait()` - Pesquisa e aguarda
 - `cy.verifyPageTitle(title)` - Verifica título
-- `cy.verifyModalVisible(text)` - Verifica modal
+- `cy.verifyModalTitle(text)` - Verifica título modal
 - `cy.closeModal()` - Fecha modal
 
 ## Tags

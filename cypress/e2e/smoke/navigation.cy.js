@@ -1,3 +1,5 @@
+import { AbrangenciaAtendimentoPage } from "../../support/pages";
+
 describe('Smoke Test - Navegação Básica', { tags: ['@smoke'] }, () => {
   beforeEach(() => {
     cy.login();
@@ -22,4 +24,5 @@ describe('Smoke Test - Navegação Básica', { tags: ['@smoke'] }, () => {
     });
   });
 });
+
 

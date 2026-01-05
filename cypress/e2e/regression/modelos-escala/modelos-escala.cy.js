@@ -6,15 +6,15 @@ describe('Modelos de Escala', { tags: ['@regression', '@modelos-escala'] }, () =
     ModelosEscalaPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     ModelosEscalaPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    ModelosEscalaPage.clickIncluir();
-    ModelosEscalaPage.verifyTitle(ModelosEscalaPage.createTitle);
-    ModelosEscalaPage.clickVoltar();
-    cy.confirmModalVoltar();
+    ModelosEscalaPage
+    .clickIncluir()
+    .verifyTitle(ModelosEscalaPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -22,9 +22,8 @@ describe('Modelos de Escala', { tags: ['@regression', '@modelos-escala'] }, () =
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(ModelosEscalaPage.viewTitle);
-    
-    ModelosEscalaPage.clickVoltar();
+      .verifyTitle(ModelosEscalaPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -32,10 +31,19 @@ describe('Modelos de Escala', { tags: ['@regression', '@modelos-escala'] }, () =
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(ModelosEscalaPage.editTitle);
-    
-    ModelosEscalaPage.clickVoltar();
-    cy.confirmModalVoltar();
+      .verifyTitle(ModelosEscalaPage.editTitle)
+      .clickVoltar();
   });
+
+  it('Deve pesquisar e visualizar histórico', () => {
+    ModelosEscalaPage
+      .clickPesquisar()
+      .verifyTableHasData()
+      .viewHistoric()
+      .verifyModalTitle(ModelosEscalaPage.historicTitle)
+      .clickVoltar();
+  });
+
+
 });
 

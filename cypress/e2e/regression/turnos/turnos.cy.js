@@ -6,13 +6,15 @@ describe('Turnos', { tags: ['@regression', '@turnos'] }, () => {
     TurnosPage.navigate();
   });
 
-  it('Deve exibir página de listagem', () => {
+  it('Deve exibir página de pesquisa', () => {
     TurnosPage.verifyListPage();
   });
 
   it('Deve acessar tela de Incluir', () => {
-    TurnosPage.clickIncluir();
-    TurnosPage.verifyTitle(TurnosPage.createTitle);
+    TurnosPage
+    .clickIncluir()
+    .verifyTitle(TurnosPage.createTitle)
+    .clickVoltar();
   });
 
   it('Deve pesquisar e visualizar registro', () => {
@@ -20,7 +22,8 @@ describe('Turnos', { tags: ['@regression', '@turnos'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .viewRecord()
-      .verifyTitle(TurnosPage.viewTitle);
+      .verifyTitle(TurnosPage.viewTitle)
+      .clickVoltar();
   });
 
   it('Deve pesquisar e editar registro', () => {
@@ -28,7 +31,18 @@ describe('Turnos', { tags: ['@regression', '@turnos'] }, () => {
       .clickPesquisar()
       .verifyTableHasData()
       .editRecord()
-      .verifyTitle(TurnosPage.editTitle);
+      .verifyTitle(TurnosPage.editTitle)      
+      .clickVoltar();
+  });
+
+
+  it('Deve pesquisar e exibir histórico', () => {
+    TurnosPage
+      .clickPesquisar()
+      .verifyTableHasData()
+      .viewHistoric()
+      .verifyModalTitle(TurnosPage.historicTitle)
+      .clickVoltar();
   });
 });
 

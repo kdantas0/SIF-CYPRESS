@@ -13,8 +13,12 @@
     "test:module": "cypress run --spec"
   },
   "devDependencies": {
+    "@cypress/grep": "^4.0.1",
     "cypress": "^13.6.0",
-    "@cypress/grep": "^4.0.1"
+    "cypress-mochawesome-reporter": "^4.0.2",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^5.1.0",
+    "mochawesome-report-generator": "^6.3.2"
   },
   "keywords": [
     "cypress",
@@ -25,4 +29,3 @@
   "author": "SIF Team",
   "license": "ISC"
 }
-
